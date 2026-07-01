@@ -56,6 +56,15 @@ jobs:
         run: |
           cp SnapGrid/Resources/Sparkle/appcast.xml build/release/appcast.xml
 
+      - name: Deploy appcast to GitHub Pages (docs/)
+        run: |
+          cp build/release/appcast.xml docs/appcast.xml
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add docs/appcast.xml
+          git commit -m "chore(release): update appcast for ${{ github.ref_name }} [skip ci]" || true
+          git push
+
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v2
         with:
