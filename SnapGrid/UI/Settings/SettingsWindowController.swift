@@ -27,7 +27,7 @@ public final class SettingsWindowController: NSWindowController {
         window.titleVisibility = .visible
         window.isReleasedWhenClosed = false
         window.isOpaque = false
-        window.backgroundColor = NSColor.windowBackgroundColor
+        window.backgroundColor = NSColor.clear
         window.center()
         window.minSize = NSSize(width: 720, height: 540)
 
