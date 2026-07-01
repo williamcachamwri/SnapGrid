@@ -101,7 +101,7 @@ public final class ShortcutManager {
 
 /// Strong reference used by the C callback (Carbon callbacks cannot capture
 /// context). Set while the manager installs its handler.
-public weak var SharedHotKeyManager: ShortcutManager?
+private(set) var SharedHotKeyManager: ShortcutManager?
 
 private func fourCharCode(_ string: String) -> OSType {
     var result: UInt32 = 0
@@ -112,16 +112,16 @@ private func fourCharCode(_ string: String) -> OSType {
 }
 
 private let hotKeyEventHandlerCallback: @convention(c) (EventHandlerCallRef?, EventRef?, UnsafeMutableRawPointer?) -> OSStatus = { _, event, _ in
-    guard let event else { return eventNotHandledErr }
+    guard let event else { return OSStatus(eventNotHandledErr) }
 
     var hotKeyID = EventHotKeyID()
-    var actualSize = ByteCount(0)
+    var actualSize = UInt32(0)
     let status = GetEventParameter(
         event,
         EventParamName(kEventParamDirectObject),
         EventParamType(typeEventHotKeyID),
         nil,
-        ByteCount(MemoryLayout<EventHotKeyID>.size),
+        UInt32(MemoryLayout<EventHotKeyID>.size),
         &actualSize,
         &hotKeyID
     )
