@@ -12,6 +12,8 @@ public enum AppTheme {
 }
 
 public extension Color {
+    // MARK: - App Colors
+
     /// Window background. Dark: near-black `#1f1f21`, Light: soft gray.
     static let sgBackground = Color(dynamic: { isDark in
         isDark
@@ -34,35 +36,35 @@ public extension Color {
     })
 
     /// Subtle separators.
-    static let sgSeparator = Color(dynamic: { isDark in
+    static let sgSeparator = Color(dynamic: {
         NSColor.white.withAlphaComponent(0.08)
     }, fallback: {
         NSColor.black.withAlphaComponent(0.08)
     })
 
     /// Strong text color.
-    static let sgPrimary = Color(dynamic: { isDark in
+    static let sgPrimary = Color(dynamic: {
         NSColor.white
     }, fallback: {
         NSColor.labelColor
     })
 
     /// Secondary text color.
-    static let sgSecondary = Color(dynamic: { isDark in
+    static let sgSecondary = Color(dynamic: {
         NSColor.white.withAlphaComponent(0.55)
     }, fallback: {
         NSColor.secondaryLabelColor
     })
 
     /// Tertiary text color.
-    static let sgTertiary = Color(dynamic: { isDark in
+    static let sgTertiary = Color(dynamic: {
         NSColor.white.withAlphaComponent(0.35)
     }, fallback: {
         NSColor.tertiaryLabelColor
     })
-}
 
-public extension Color {
+    // MARK: - Dynamic Color Builders
+
     /// Builds a SwiftUI Color from a dynamic NSColor provider.
     init(dynamic provider: @escaping (_ isDark: Bool) -> NSColor) {
         let nsColor = NSColor(name: nil) { appearance in
@@ -77,8 +79,8 @@ public extension Color {
         self.init(nsColor: nsColor)
     }
 
-    /// Builds a SwiftUI Color from a dynamic provider with a light fallback.
-    init(dynamic darkProvider: @escaping (_ isDark: Bool) -> NSColor, fallback lightProvider: @escaping () -> NSColor) {
+    /// Builds a SwiftUI Color for dark mode, with a fallback in light mode.
+    init(dynamic darkColor: @escaping () -> NSColor, fallback lightColor: @escaping () -> NSColor) {
         let nsColor = NSColor(name: nil) { appearance in
             let isDark = appearance.bestMatch(from: [
                 .darkAqua,
@@ -86,7 +88,7 @@ public extension Color {
                 .accessibilityHighContrastDarkAqua,
                 .accessibilityHighContrastVibrantDark,
             ]) != nil
-            return isDark ? darkProvider(true) : lightProvider()
+            return isDark ? darkColor() : lightColor()
         } ?? NSColor.windowBackgroundColor
         self.init(nsColor: nsColor)
     }
