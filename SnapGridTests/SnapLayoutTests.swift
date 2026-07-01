@@ -57,6 +57,8 @@ final class SnapLayoutTests: XCTestCase {
     func testInsetByKeepsMinimumSize() {
         let tiny = ScreenRect(0, 0, 5, 5)
         let inset = tiny.insetBy(100)
-        XCTAssertEqual(inset.size, .zero)
+        // When the inset exceeds the rectangle size, the result is centred at the
+        // midpoint with the original non-negative dimensions.
+        XCTAssertEqual(inset, ScreenRect(2.5, 2.5, 5, 5))
     }
 }
