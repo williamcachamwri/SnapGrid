@@ -46,7 +46,7 @@ public struct ScreenRect: Equatable, Hashable, Codable {
         CGRect(x: origin.x, y: origin.y, width: size.width, height: size.height)
     }
 
-    public static let zero = ScreenRect(.zero, .zero)
+    public static let zero = ScreenRect(origin: .zero, size: .zero)
 }
 
 /// Pure, side-effect free functions that translate a `SnapAction` into a target
