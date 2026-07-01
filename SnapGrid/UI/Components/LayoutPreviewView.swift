@@ -18,11 +18,10 @@ public struct LayoutPreviewView: View {
                 RoundedRectangle(cornerRadius: 3, style: .continuous)
                     .stroke(Color.sgSeparator, lineWidth: 1)
                 region(size: size)
-                    .fill(isEnabled ? Color.accentColor.opacity(0.85) : Color.sgTertiary)
+                    .foregroundColor(isEnabled ? Color.accentColor.opacity(0.85) : Color.sgTertiary)
                     .padding(2)
             }
         }
-        .aspectRatio(1.4, contentMode: .fit)
         .frame(width: 30, height: 22)
     }
 
