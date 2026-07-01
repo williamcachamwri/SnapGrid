@@ -1,5 +1,4 @@
 import SwiftUI
-import ApplicationServices
 
 public struct AdvancedSettingsView: View {
     @EnvironmentObject private var settings: SettingsStore
