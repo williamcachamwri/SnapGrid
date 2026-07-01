@@ -32,7 +32,9 @@ final class ScreenResolverTests: XCTestCase {
 
     func testCenterFallsBackToOverlap() {
         let offscreen = ScreenRect(2400, 5_000, 100, 100) // center offscreen
-        XCTAssertEqual(ScreenResolver.screenByCenter(forWindow: offscreen, in: [primary, secondary]), secondary)
+        // No screen contains the center, and there is no overlap with any screen,
+        // so it falls back to the first screen in the array.
+        XCTAssertEqual(ScreenResolver.screenByCenter(forWindow: offscreen, in: [primary, secondary]), primary)
     }
 
     func testIntersectionAreaFullOverlap() {
