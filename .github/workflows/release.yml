@@ -1,0 +1,68 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    name: Build & Release
+    runs-on: macos-15
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Select Xcode
+        run: sudo xcode-select -s /Applications/Xcode.app/Contents/Developer
+
+      - name: Generate Xcode project
+        run: xcodegen generate
+
+      - name: Resolve Swift Packages
+        run: xcodebuild -resolvePackageDependencies -project SnapGrid.xcodeproj -scheme SnapGrid
+
+      - name: Build Release
+        run: |
+          xcodebuild build -project SnapGrid.xcodeproj \
+            -scheme SnapGrid \
+            -configuration Release \
+            CODE_SIGN_IDENTITY="-" \
+            CODE_SIGN_STYLE=Automatic \
+            ENABLE_HARDENED_RUNTIME=YES \
+            DEVELOPMENT_TEAM="${{ secrets.APPLE_TEAM_ID }}"
+
+      - name: Locate and zip .app
+        run: |
+          APP_PATH=$(find ~/Library/Developer/Xcode/DerivedData -name "SnapGrid.app" -path "*/Release/*" -type d | head -1)
+          if [[ -z "$APP_PATH" ]]; then
+            echo "Could not find SnapGrid.app in DerivedData" >&2
+            exit 1
+          fi
+          mkdir -p build/release
+          ditto -c -k --keepParent "$APP_PATH" "build/release/SnapGrid.zip"
+          echo "SHA256=$(shasum -a 256 build/release/SnapGrid.zip | awk '{print $1}')" >> $GITHUB_ENV
+
+      - name: Generate Sparkle signature (when EdDSA key is available)
+        if: ${{ secrets.SPARKLE_ED_KEY != '' }}
+        run: |
+          brew install sparkle || true
+          generate_appcast --ed-key-file <(echo "${{ secrets.SPARKLE_ED_KEY }}") build/release 2>&1 || true
+
+      - name: Stage appcast
+        run: |
+          cp SnapGrid/Resources/Sparkle/appcast.xml build/release/appcast.xml
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          name: "SnapGrid ${{ github.ref_name }}"
+          draft: false
+          prerelease: ${{ contains(github.ref_name, '-beta') }}
+          files: |
+            build/release/SnapGrid.zip
+            build/release/appcast.xml
+          generate_release_notes: true
