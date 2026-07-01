@@ -1,0 +1,37 @@
+<?xml version="1.0" standalone="yes"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <channel>
+        <title>SnapGrid</title>
+        <link>https://williamcachamwri.github.io/SnapGrid/appcast.xml</link>
+        <description>Most recent changes to SnapGrid</description>
+        <language>en</language>
+
+        <!--
+            This is a template appcast. The `sparkle:edSignature` attributes and
+            accurate `length`/`url` values are filled in by `scripts/generate-appcast.sh`
+            (which runs the Sparkle `generate_appcast` tool) for each release.
+        -->
+        <item>
+            <title>Version 1.0.0</title>
+            <pubDate>Wed, 01 Jan 2026 00:00:00 +0000</pubDate>
+            <dc:creator>williamcachamwri</dc:creator>
+            <sparkle:version>1</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>13.0</sparkle:minimumSystemVersion>
+            <description><![CDATA[
+                <h2>SnapGrid 1.0.0</h2>
+                <ul>
+                    <li>Menu bar utility with global snap shortcuts.</li>
+                    <li>Native macOS dark settings window with seven tabs.</li>
+                    <li>Shortcut recorder with conflict detection.</li>
+                    <li>Accessibility permission flow and Sparkle auto-update.</li>
+                </ul>
+            ]]></description>
+            <enclosure
+                url="https://github.com/williamcachamwri/SnapGrid/releases/download/v1.0.0/SnapGrid.zip"
+                sparkle:edSignature=""
+                length="0"
+                type="application/octet-stream" />
+        </item>
+    </channel>
+</rss>
