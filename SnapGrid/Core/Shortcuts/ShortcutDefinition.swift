@@ -144,14 +144,14 @@ public struct Hotkey: Codable, Equatable, Hashable {
 public enum ShortcutDefinition {
     /// The default set required by the product spec.
     public static let defaultShortcuts: [SnapAction: Hotkey] = [
-        .leftHalf: .arrows(.leftArrow, control: true, option: true),
-        .rightHalf: .arrows(.rightArrow, control: true, option: true),
-        .maximize: .arrows(.upArrow, control: true, option: true),
-        .restore: .arrows(.downArrow, control: true, option: true),
-        .topLeft: .arrows(.leftArrow, control: true, option: true, command: true),
-        .topRight: .arrows(.rightArrow, control: true, option: true, command: true),
-        .bottomLeft: .arrows(.leftArrow, control: true, option: true, shift: true),
-        .bottomRight: .arrows(.rightArrow, control: true, option: true, shift: true),
+        .leftHalf: Hotkey.arrows(Hotkey.leftArrow, control: true, option: true),
+        .rightHalf: Hotkey.arrows(Hotkey.rightArrow, control: true, option: true),
+        .maximize: Hotkey.arrows(Hotkey.upArrow, control: true, option: true),
+        .restore: Hotkey.arrows(Hotkey.downArrow, control: true, option: true),
+        .topLeft: Hotkey.arrows(Hotkey.leftArrow, control: true, option: true, command: true),
+        .topRight: Hotkey.arrows(Hotkey.rightArrow, control: true, option: true, command: true),
+        .bottomLeft: Hotkey.arrows(Hotkey.leftArrow, control: true, option: true, shift: true),
+        .bottomRight: Hotkey.arrows(Hotkey.rightArrow, control: true, option: true, shift: true),
     ]
 
     /// Returns the default hotkey for `action`, or `nil` when none is defined.
