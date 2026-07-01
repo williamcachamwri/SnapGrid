@@ -36,28 +36,28 @@ public extension Color {
     /// Subtle separators.
     static let sgSeparator = Color(dynamic: { isDark in
         NSColor.white.withAlphaComponent(0.08)
-    } fallback: {
+    }, fallback: {
         NSColor.black.withAlphaComponent(0.08)
     })
 
     /// Strong text color.
     static let sgPrimary = Color(dynamic: { isDark in
         NSColor.white
-    } fallback: {
+    }, fallback: {
         NSColor.labelColor
     })
 
     /// Secondary text color.
     static let sgSecondary = Color(dynamic: { isDark in
         NSColor.white.withAlphaComponent(0.55)
-    } fallback: {
+    }, fallback: {
         NSColor.secondaryLabelColor
     })
 
     /// Tertiary text color.
     static let sgTertiary = Color(dynamic: { isDark in
         NSColor.white.withAlphaComponent(0.35)
-    } fallback: {
+    }, fallback: {
         NSColor.tertiaryLabelColor
     })
 }
