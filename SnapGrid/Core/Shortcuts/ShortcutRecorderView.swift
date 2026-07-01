@@ -10,19 +10,22 @@ public struct ShortcutRecorderView: NSViewRepresentable {
     public let onRecord: (Hotkey) -> Void
     public let onCancel: () -> Void
     public let onClear: () -> Void
+    public let onTap: () -> Void
 
     public init(
         isRecording: Bool,
         placeholder: String = "Click to record",
         onRecord: @escaping (Hotkey) -> Void,
         onCancel: @escaping () -> Void,
-        onClear: @escaping () -> Void
+        onClear: @escaping () -> Void,
+        onTap: @escaping () -> Void = {}
     ) {
         self.isRecording = isRecording
         self.placeholder = placeholder
         self.onRecord = onRecord
         self.onCancel = onCancel
         self.onClear = onClear
+        self.onTap = onTap
     }
 
     public func makeNSView(context: Context) -> RecorderCaptureView {
@@ -36,6 +39,7 @@ public struct ShortcutRecorderView: NSViewRepresentable {
         context.coordinator.onRecord = onRecord
         context.coordinator.onCancel = onCancel
         context.coordinator.onClear = onClear
+        context.coordinator.onTap = onTap
         nsView.placeholderString = placeholder
         nsView.setRecording(isRecording)
     }
@@ -48,6 +52,7 @@ public struct ShortcutRecorderView: NSViewRepresentable {
         public var onRecord: (Hotkey) -> Void
         public var onCancel: () -> Void
         public var onClear: () -> Void
+        public var onTap: (() -> Void)?
 
         init(
             onRecord: @escaping (Hotkey) -> Void,
@@ -88,6 +93,13 @@ public final class RecorderCaptureView: NSView {
         if recording {
             window?.makeFirstResponder(self)
         }
+    }
+
+    public override func mouseDown(with event: NSEvent) {
+        // Tapping the field while not recording hands control back to SwiftUI
+        // (handled via the `onTap` closure) so it can enter recording mode.
+        super.mouseDown(with: event)
+        coordinator?.onTap?()
     }
 
     public override func draw(_ dirtyRect: NSRect) {
