@@ -1,0 +1,48 @@
+# Xcode
+build/
+DerivedData/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+xcuserdata/
+*.moved-aside
+*.hmap
+*.ipa
+*.dSYM.zip
+*.dSYM
+
+# Swift Package Manager
+.swiftpm/
+.build/
+Package.resolved
+Packages/
+
+# CocoaPods (not used, but ignored just in case)
+Pods/
+
+# Fastlane
+fastlane/report.xml
+fastlane/Preview.html
+fastlane/screenshots/**/*.png
+fastlane/test_output
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon?
+
+# Generated Xcode project (regenerated via xcodegen)
+SnapGrid.xcodeproj/project.xcworkspace/xcuserdata/
+SnapGrid.xcodeproj/xcuserdata/
+
+# Secrets / signing
+*.p12
+*.cer
+*.mobileprovision
+*.pem
+
+# Release artifacts
+release/
+*.zip
+appcast-signed.xml
