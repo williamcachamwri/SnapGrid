@@ -1,0 +1,7 @@
+--swiftversion 5.9
+--options indent,wrap,linebreakAtSemanticBrackets,trailingCommas,voidReturn
+--stripunusedargs unnamed-only
+--indentcase true
+--extensiongroupimplementations true
+--exclude build,DerivedData
+--fileheader ""
